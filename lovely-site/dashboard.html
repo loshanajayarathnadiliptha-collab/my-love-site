@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard — Lovely Site</title>
+  <style>
+    body { font-family: system-ui, Arial; background:#f2f6ff; margin:0; padding:28px; }
+    header{display:flex;justify-content:space-between;align-items:center}
+    .card { background:rgb(255, 255, 255); padding:18px; border-radius:12px; box-shadow:0 6px 20px rgba(30,30,60,0.06); }
+    h2{margin:0}
+    .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:14px }
+    .option { padding:16px; border-radius:10px; text-align:center; cursor:pointer; user-select:none; border:1px solid #eee }
+    .option:hover { transform:translateY(-3px); box-shadow:0 8px 18px rgba(0,0,0,0.06) }
+    button.logout { background:#ff6b6b;color:white;border:none;padding:8px 12px;border-radius:8px; cursor:pointer }
+    .content { margin-top:16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h2 id="greeting">Welcome</h2>
+    </div>
+    <div>
+      <button class="logout" id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <div class="card" style="margin-top:16px">
+    <p style="margin:0;color:#555">Choose an option:</p>
+    <div class="grid" id="optionsGrid">
+      <div class="option" data-id="play">🎮 Play a little game</div>
+      <div class="option" data-id="photos">📷 Photos</div>
+      <div class="option" data-id="messages">💬 Messages</div>
+      <div class="option" data-id="settings">⚙️ Settings</div>
+    </div>
+
+    <div class="content" id="contentArea"></div>
+  </div>
+
+  <script>
+    // Protect the dashboard — require session login
+    const logged = sessionStorage.getItem('lovelyLoggedIn');
+    if (!logged) {
+      // not logged in -> go to login page
+      window.location.href = 'login.html';
+    } else {
+      document.getElementById('greeting').textContent = `Welcome, ${logged} ❤️`;
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', function(){
+      sessionStorage.removeItem('lovelyLoggedIn');
+      window.location.href = 'login.html';
+    });
+
+    const contentArea = document.getElementById('contentArea');
+    document.getElementById('optionsGrid').addEventListener('click', function(e){
+      const opt = e.target.closest('.option');
+      if (!opt) return;
+      const id = opt.getAttribute('data-id');
+
+      if (id === 'play') {
+        contentArea.innerHTML = '<p>Small game: guess a number — refresh to try again.</p>';
+      } else if (id === 'photos') {
+        contentArea.innerHTML = '<p>Photos: add your favorite pictures here later.</p>';
+      } else if (id === 'messages') {
+        contentArea.innerHTML = '<p>Messages: this area could be used for notes you two write to each other.</p>';
+      } else if (id === 'settings') {
+        contentArea.innerHTML = '<p>Settings: change small preferences here (demo).</p>';
+      }
+    });
+  </script>
+</body>
+</html>

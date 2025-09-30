@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — Lovely Site</title>
+  <style>
+    body { font-family: system-ui, Arial; background:#f7f7fb; margin:0; display:flex; min-height:100vh; align-items:center; justify-content:center; }
+    .card { background:white; padding:22px; border-radius:12px; box-shadow:0 6px 20px rgba(30,30,60,0.08); width:360px; }
+    h1{margin:0 0 10px;font-size:20px}
+    label{display:block;font-size:13px;margin-top:10px}
+    input{width:100%;padding:8px;margin-top:6px;border-radius:6px;border:1px solid #dcdce6}
+    button{margin-top:14px;width:100%;padding:10px;border-radius:8px;border:none;background:#6c63ff;color:white;font-weight:600;cursor:pointer}
+    .small{font-size:13px;color:#555;margin-top:8px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Login</h1>
+
+    <form id="loginForm">
+      <label>Username
+        <input id="loginUsername" type="text" required />
+      </label>
+      <label>Password
+        <input id="loginPassword" type="password" required />
+      </label>
+      <button type="submit">Log in</button>
+    </form>
+
+    <p class="small">If you don't have an account, <a href="signup.html">create one</a>.</p>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const u = document.getElementById('loginUsername').value.trim();
+      const p = document.getElementById('loginPassword').value;
+
+      // First try saved user from sign-up
+      const saved = localStorage.getItem('lovelyUser');
+      const savedObj = saved ? JSON.parse(saved) : null;
+
+      // Fallback default credentials (in case sign-up wasn't done)
+      const defaultUser = { username: 'Dil', password: '20/08' };
+      const checkUser = savedObj || defaultUser;
+
+      if (u === checkUser.username && p === checkUser.password) {
+        // Mark as logged in using sessionStorage (cleared when tab closes)
+        sessionStorage.setItem('lovelyLoggedIn', u);
+        window.location.href = 'dashboard.html';
+      } else {
+        alert('Login failed — wrong username or password.');
+      }
+    });
+  </script>
+</body>
+</html>

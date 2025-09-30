@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign Up — Lovely Site</title>
+  <style>
+    body { font-family: system-ui, Arial; background:#f7f7fb; margin:0; display:flex; min-height:100vh; align-items:center; justify-content:center; }
+    .card { background:white; padding:22px; border-radius:12px; box-shadow:0 6px 20px rgba(30,30,60,0.08); width:360px; }
+    h1{margin:0 0 10px;font-size:20px}
+    label{display:block;font-size:13px;margin-top:10px}
+    input{width:100%;padding:8px;margin-top:6px;border-radius:6px;border:1px solid #dcdce6}
+    button{margin-top:14px;width:100%;padding:10px;border-radius:8px;border:none;background:#6c63ff;color:white;font-weight:600;cursor:pointer}
+    p.hint{font-size:13px;color:#555;margin:8px 0 0}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Create account (for my girlfriend)</h1>
+    <p class="hint">Hint: username is your bf's pet name. Password is the day you two saw a film together.</p>
+
+    <form id="signupForm">
+      <label>Username
+        <input id="username" type="text" value="Dil" required />
+      </label>
+      <label>Password
+        <input id="password" type="password" value="20/08" required />
+      </label>
+      <button type="submit">Create account</button>
+    </form>
+
+    <p style="font-size:13px;margin-top:12px;color:#777">Already have an account? <a href="login.html">Login here</a>.</p>
+  </div>
+
+  <script>
+    // On signup we require the special credentials (demo) and store them in localStorage.
+    document.getElementById('signupForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value;
+
+      // Required credentials for this demo (you specified these earlier)
+      const requiredUser = 'Dil';
+      const requiredPass = '20/08';
+
+      if (u === requiredUser && p === requiredPass) {
+        // Save user to localStorage (demo only — not secure)
+        localStorage.setItem('lovelyUser', JSON.stringify({ username: u, password: p }));
+        alert('Account created successfully. You will be sent to the login page.');
+        window.location.href = 'login.html';
+      } else {
+        alert('Sign up failed. This sign-up only accepts the special username and password.');
+      }
+    });
+  </script>
+</body>
+</html>
